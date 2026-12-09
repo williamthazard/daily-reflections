@@ -29,16 +29,8 @@ async function backfill(days = 30) {
     
     // Check if we already have this file to avoid repeated API calls
     const filePath = path.join(DATA_DIR, `${dateStr}.json`);
-    
-    // We overwrite existing files if they don't have audioData, to ensure backfill works
-    let alreadyHasAudio = false;
     if (fs.existsSync(filePath)) {
-        const existing = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-        if (existing.audioTrackId) alreadyHasAudio = true;
-    }
-
-    if (alreadyHasAudio) {
-      console.log(`[${dateStr}] Already has audio, skipping.`);
+      console.log(`[${dateStr}] Already exists, skipping.`);
       continue;
     }
 
@@ -52,7 +44,6 @@ async function backfill(days = 30) {
 
       // Parse fields using cheerio
       const $data = cheerio.load(apiData.data || '');
-      const $media = cheerio.load(apiData.dataMedia || '');
 
       const title = $data('.field--name-title').text()?.trim() || '';
       
@@ -67,26 +58,11 @@ async function backfill(days = 30) {
         .slice(2) // Usually the first 2 are the quote/source repeat
         .join('\n\n');
 
-      // Extract SoundCloud
-      const scSrc = $media('iframe[src*="soundcloud.com"]').attr('src') || '';
-      let audioTrackId = null;
-      let audioSecretToken = null;
-      
-      if (scSrc) {
-        const decodedSrc = decodeURIComponent(scSrc);
-        const trackMatch = decodedSrc.match(/tracks\/(\d+)/);
-        const tokenMatch = decodedSrc.match(/secret_token=([^&]+)/);
-        if (trackMatch) audioTrackId = trackMatch[1];
-        if (tokenMatch) audioSecretToken = tokenMatch[1];
-      }
-
       const reflectionData = {
         date: dateStr,
         title,
         quote: quote + (source ? `<br/><small>— ${source}</small>` : ''),
-        body: bodyText,
-        audioTrackId,
-        audioSecretToken
+        body: bodyText
       };
 
       fs.writeFileSync(filePath, JSON.stringify(reflectionData, null, 2));

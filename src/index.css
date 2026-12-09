@@ -37,11 +37,3 @@ body {
     to { opacity: 1; }
   }
 }
-
-/* SoundCloud widget dark mode
-   SC doesn't expose a dark-mode param, so we use a tuned CSS filter
-   applied conditionally (only under .dark) to approximate the stone palette.
-    invert(1) ≈ true black background; hue-rotate preserves accent colors. */
-.dark .sc-player iframe {
-  filter: invert(1) hue-rotate(180deg);
-}

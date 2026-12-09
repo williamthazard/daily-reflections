@@ -5,7 +5,7 @@ A minimalist, automated reading experience for Alcoholics Anonymous Daily Reflec
 ## Features
 
 - **Official Source**: Automatically scrapes the latest reflection from the official [aa.org](https://www.aa.org/daily-reflections) website every morning.
-- **Audio Integration**: Includes the official daily audio recordings via a minimalist, custom SoundCloud player.
+- **Audio Integration**: Links directly to each day's official audio recording on `aa.org` (both on the site and in the RSS feed).
 - **Minimalist Aesthetic**: Clean, responsive typography designed for deep reading and reflection.
 - **Historical Archives**: Built-in calendar utility and local JSON archive for browsing past reflections.
 - **Fully Automated**: Powered by GitHub Actions—no manual updates or local servers required.
@@ -16,7 +16,7 @@ A minimalist, automated reading experience for Alcoholics Anonymous Daily Reflec
 
 The application uses a "Scheduled Scraper" architecture:
 1. **GitHub Action**: Runs every morning at 2:00 AM EST (6:00 AM UTC).
-2. **Scraper**: A Node.js + Puppeteer script launches a headless browser to pull the current reflection and audio metadata from the official source.
+2. **Scraper**: A Node.js + Puppeteer script launches a headless browser to pull the current reflection from the official source.
 3. **Data Storage**: Content is saved as static JSON files within the repository to ensure high performance and zero-database dependency.
 4. **Site Build**: The React SPA retrieves these JSON files based on the URL hash or calendar selection.
 5. **Auto-Deploy**: The latest data and the built site are automatically deployed back to GitHub Pages.

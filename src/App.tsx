@@ -1,13 +1,11 @@
 import { useState, useEffect, useRef, memo } from 'react';
-import { IoCalendarOutline, IoCloseOutline, IoDesktopOutline, IoSunnyOutline, IoMoonOutline, IoLogoRss } from 'react-icons/io5';
+import { IoCalendarOutline, IoCloseOutline, IoDesktopOutline, IoSunnyOutline, IoMoonOutline, IoLogoRss, IoVolumeMediumOutline, IoOpenOutline } from 'react-icons/io5';
 
 type ReflectionData = {
   date: string;
   title: string;
   quote?: string;
   body: string;
-  audioTrackId?: string | null;
-  audioSecretToken?: string | null;
 };
 
 type ReflectionIndexItem = {
@@ -17,26 +15,21 @@ type ReflectionIndexItem = {
 
 type Theme = 'light' | 'dark' | 'system';
 
-const AudioPlayer = ({ trackId, secretToken }: { trackId: string, secretToken?: string | null }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const tokenParam = secretToken ? `%3Fsecret_token%3D${secretToken}` : '';
-  const src = `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${trackId}${tokenParam}&auto_play=false&show_artwork=false&show_user=false&show_comments=false&show_reposts=false&show_teaser=false&buying=false&sharing=false&download=false&show_playcount=false&hide_related=true&color=a8a29e`;
+const AudioLink = ({ date }: { date: string }) => {
+  const href = `https://www.aa.org/daily-reflections?date=${date}`;
 
   return (
-    <div className={`transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      <div className="sc-player rounded-full overflow-hidden border border-stone-200 dark:border-stone-800 p-2">
-        <iframe
-          width="100%"
-          height="20"
-          scrolling="no"
-          frameBorder="no"
-          allow="autoplay"
-          src={src}
-          title="Audio player"
-          className="block"
-          onLoad={() => setIsLoaded(true)}
-        />
-      </div>
+    <div className="flex justify-center">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-full border border-stone-200 dark:border-stone-800 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:border-stone-300 dark:hover:border-stone-700 transition-colors font-sans antialiased"
+      >
+        <IoVolumeMediumOutline size={14} aria-hidden="true" />
+        <span>Listen on aa.org</span>
+        <IoOpenOutline size={11} className="opacity-50" aria-hidden="true" />
+      </a>
     </div>
   );
 };
@@ -344,13 +337,7 @@ function App() {
                         {currentReflection.body.split('\n\n').map((p, i) => <p key={i} className="first-letter:text-2xl dark:first-letter:text-stone-100">{p}</p>)}
                       </div>
 
-                      {currentReflection.audioTrackId && (
-                        <AudioPlayer
-                          key={currentReflection.audioTrackId}
-                          trackId={currentReflection.audioTrackId}
-                          secretToken={currentReflection.audioSecretToken}
-                        />
-                      )}
+                      <AudioLink date={currentReflection.date} />
 
                       <Nav prevItem={prevItem} nextItem={nextItem} loadReflection={loadReflection} />
                     </div>

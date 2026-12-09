@@ -34,18 +34,13 @@ function generateRSS() {
     if (fs.existsSync(entryPath)) {
       const data = JSON.parse(fs.readFileSync(entryPath, 'utf-8'));
       
-      let content = `
+      const aaAudioUrl = `https://www.aa.org/daily-reflections?date=${entry.date}`;
+      const content = `
         <p><em>${data.quote}</em></p>
         <p>${data.body.replace(/\n\n/g, '</p><p>')}</p>
+        <hr />
+        <p><a href="${aaAudioUrl}">Listen to the official audio on aa.org</a></p>
       `;
-
-      if (data.audioTrackId) {
-        const scUrl = `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${data.audioTrackId}${data.audioSecretToken ? `%3Fsecret_token%3D${data.audioSecretToken}` : ''}&auto_play=false&show_artwork=false&show_user=false&show_comments=false&show_reposts=false&show_teaser=false&buying=false&sharing=false&download=false&show_playcount=false&hide_related=true&color=a8a29e`;
-        content += `
-          <hr />
-          <iframe width="100%" height="20" scrolling="no" frameborder="no" allow="autoplay" src="${scUrl}" style="display: block;"></iframe>
-        `;
-      }
 
       feed.item({
         title: data.title,

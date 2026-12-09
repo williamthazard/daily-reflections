@@ -26,7 +26,6 @@ async function scrapeDailyReflection() {
 
     // Parse fields using cheerio
     const $data = cheerio.load(apiData.data || '');
-    const $media = cheerio.load(apiData.dataMedia || '');
 
     const title = $data('.field--name-title').text()?.trim() || 'Daily Reflection';
     
@@ -41,26 +40,11 @@ async function scrapeDailyReflection() {
       .slice(2) // Usually the first 2 are the quote/source repeat
       .join('\n\n');
 
-    // Extract SoundCloud metadata
-    const scSrc = $media('iframe[src*="soundcloud.com"]').attr('src') || '';
-    let audioTrackId = null;
-    let audioSecretToken = null;
-    
-    if (scSrc) {
-      const decodedSrc = decodeURIComponent(scSrc);
-      const trackMatch = decodedSrc.match(/tracks\/(\d+)/);
-      const tokenMatch = decodedSrc.match(/secret_token=([^&]+)/);
-      if (trackMatch) audioTrackId = trackMatch[1];
-      if (tokenMatch) audioSecretToken = tokenMatch[1];
-    }
-
     const reflectionData = {
       date: dateStr,
       title,
       quote: quote + (source ? `<br/><small>— ${source}</small>` : ''),
-      body: bodyText,
-      audioTrackId,
-      audioSecretToken
+      body: bodyText
     };
 
     if (!fs.existsSync(DATA_DIR)) {
