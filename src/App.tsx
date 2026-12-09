@@ -19,32 +19,38 @@ const AudioLink = ({ date }: { date: string }) => {
   const href = `https://www.aa.org/daily-reflections?date=${date}`;
 
   return (
-    <div className="flex justify-center">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full border border-stone-200 dark:border-stone-800 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:border-stone-300 dark:hover:border-stone-700 transition-colors font-sans antialiased"
-      >
-        <IoVolumeMediumOutline size={14} aria-hidden="true" />
-        <span>Listen on aa.org</span>
-        <IoOpenOutline size={11} className="opacity-50" aria-hidden="true" />
-      </a>
-    </div>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Listen on aa.org"
+      title="Listen on aa.org"
+      className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-stone-200 dark:border-stone-800 px-3.5 sm:px-5 py-2 text-[10px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:border-stone-300 dark:hover:border-stone-700 transition-colors font-sans antialiased whitespace-nowrap"
+    >
+      <IoVolumeMediumOutline size={14} aria-hidden="true" />
+      <span>Listen<span className="hidden sm:inline"> on aa.org</span></span>
+      <IoOpenOutline size={11} className="opacity-50" aria-hidden="true" />
+    </a>
   );
 };
-const Nav = memo(({ prevItem, nextItem, loadReflection }: {
+const Nav = memo(({ prevItem, nextItem, date, loadReflection }: {
   prevItem: ReflectionIndexItem | null,
   nextItem: ReflectionIndexItem | null,
+  date: string,
   loadReflection: (date: string) => void
 }) => (
-  <nav className="flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-900 py-6 font-sans antialiased">
-    {prevItem ? (
-      <button onClick={() => loadReflection(prevItem.date)} className="uppercase hover:text-stone-900 dark:hover:text-stone-200 transition-colors">← previous</button>
-    ) : <span className="opacity-20 select-none">← previous</span>}
-    {nextItem ? (
-      <button onClick={() => loadReflection(nextItem.date)} className="uppercase hover:text-stone-900 dark:hover:text-stone-200 transition-colors">next →</button>
-    ) : <span className="opacity-20 select-none">next →</span>}
+  <nav className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-900 py-6 font-sans antialiased">
+    <div className="justify-self-start">
+      {prevItem ? (
+        <button onClick={() => loadReflection(prevItem.date)} className="uppercase py-2 whitespace-nowrap hover:text-stone-900 dark:hover:text-stone-200 transition-colors">← previous</button>
+      ) : <span className="opacity-20 select-none whitespace-nowrap">← previous</span>}
+    </div>
+    <AudioLink date={date} />
+    <div className="justify-self-end">
+      {nextItem ? (
+        <button onClick={() => loadReflection(nextItem.date)} className="uppercase py-2 whitespace-nowrap hover:text-stone-900 dark:hover:text-stone-200 transition-colors">next →</button>
+      ) : <span className="opacity-20 select-none whitespace-nowrap">next →</span>}
+    </div>
   </nav>
 ));
 
@@ -337,9 +343,7 @@ function App() {
                         {currentReflection.body.split('\n\n').map((p, i) => <p key={i} className="first-letter:text-2xl dark:first-letter:text-stone-100">{p}</p>)}
                       </div>
 
-                      <AudioLink date={currentReflection.date} />
-
-                      <Nav prevItem={prevItem} nextItem={nextItem} loadReflection={loadReflection} />
+                      <Nav prevItem={prevItem} nextItem={nextItem} date={currentReflection.date} loadReflection={loadReflection} />
                     </div>
                   </div>
                 </article>
